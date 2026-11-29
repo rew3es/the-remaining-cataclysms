@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cnoxh2d15fy0h"]
+
+[ext_resource type="Script" uid="uid://cbwt87m6dm4ka" path="res://player/player_logic/weapons/Antimatter_Gun/antimatter_gun_general.gd" id="1_b4q4x"]
+[ext_resource type="Script" uid="uid://xggddkcfwapk" path="res://player/player_logic/weapons/Antimatter_Gun/antimatter_gun_shot_logic.gd" id="2_guche"]
+
+[node name="AntimatterGun" type="Node2D" unique_id=629406408]
+script = ExtResource("1_b4q4x")
+
+[node name="ShotComponent" type="Node" parent="." unique_id=1254598643]
+script = ExtResource("2_guche")

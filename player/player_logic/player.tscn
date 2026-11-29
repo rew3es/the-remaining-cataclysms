@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://da3w3chmh11j1" path="res://player/player_logic/player.gd" id="1_0n4js"]
 [ext_resource type="Script" uid="uid://bektb0hi2euxj" path="res://player/player_logic/movement/move.gd" id="1_oul6g"]
 [ext_resource type="Texture2D" uid="uid://cni4glvr5mq8n" path="res://player/player_logic/sprites/attack/перс_0001.png" id="3_1s1yo"]
-[ext_resource type="PackedScene" uid="uid://c36qrlydhvyw5" path="res://player/player_logic/sword/sword.tscn" id="3_g1dw6"]
 [ext_resource type="Texture2D" uid="uid://cubu8s16a8dbh" path="res://player/player_logic/sprites/attack/перс_0003.png" id="5_jd2rm"]
 [ext_resource type="Texture2D" uid="uid://btk61dtdr4eid" path="res://player/player_logic/sprites/attack/перс_0005.png" id="7_ge24q"]
 [ext_resource type="Texture2D" uid="uid://c1f3lyjhdmcqt" path="res://player/player_logic/sprites/attack/перс_0006.png" id="8_pnw6m"]
@@ -45,6 +44,7 @@
 [ext_resource type="Script" uid="uid://c5yuxjxj8dkyo" path="res://common/health/health_slot.gd" id="43_5p4bi"]
 [ext_resource type="Script" uid="uid://ca26b66iriv1m" path="res://common/attack/hurtbox_component.gd" id="44_ghpp3"]
 [ext_resource type="Script" uid="uid://c2ju1er08byh" path="res://common/inventory/inventory_component.gd" id="45_rwrl3"]
+[ext_resource type="Script" uid="uid://cb7w3fk4xvvg1" path="res://player/player_logic/weapons/weapon_change.gd" id="46_rwrl3"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pby22"]
 radius = 4.9999995
@@ -211,10 +211,6 @@ position = Vector2(0, 31)
 scale = Vector2(-9.529907, 2.204301)
 shape = SubResource("CircleShape2D_pby22")
 
-[node name="Sword" parent="." unique_id=478413639 instance=ExtResource("3_g1dw6")]
-position = Vector2(-75, 1)
-rotation = 1.5707964
-
 [node name="player_animation" type="AnimatedSprite2D" parent="." unique_id=895311928]
 texture_filter = 1
 position = Vector2(14, -37)
@@ -260,3 +256,6 @@ shape = SubResource("RectangleShape2D_4pq2v")
 [node name="InventoryComponent" type="Node" parent="." unique_id=485840293]
 script = ExtResource("45_rwrl3")
 metadata/_custom_type_script = "uid://c2ju1er08byh"
+
+[node name="ChangeWeaponComponent" type="Node" parent="." unique_id=1054385180]
+script = ExtResource("46_rwrl3")

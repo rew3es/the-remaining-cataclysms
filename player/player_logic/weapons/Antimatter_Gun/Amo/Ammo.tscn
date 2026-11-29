@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cf1nr5aacis4m"]
+
+[ext_resource type="Script" uid="uid://bqhvw622e1ott" path="res://common/attack/hitbox_component.gd" id="1_tolq2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n7y1w"]
+
+[node name="Ammo" type="Node2D" unique_id=1470534378]
+
+[node name="HitboxComponent" type="Area2D" parent="." unique_id=344455373]
+script = ExtResource("1_tolq2")
+metadata/_custom_type_script = "uid://bqhvw622e1ott"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent" unique_id=639500506]
+shape = SubResource("RectangleShape2D_n7y1w")
+
+[node name="ColorRect" type="ColorRect" parent="HitboxComponent" unique_id=369544884]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0

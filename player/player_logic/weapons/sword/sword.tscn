@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://c36qrlydhvyw5"]
 
-[ext_resource type="Script" uid="uid://j32ivn7d2nhr" path="res://player/player_logic/sword/sword.gd" id="1_spjsr"]
+[ext_resource type="Script" uid="uid://j32ivn7d2nhr" path="res://player/player_logic/weapons/sword/sword.gd" id="1_spjsr"]
 [ext_resource type="Script" uid="uid://bqhvw622e1ott" path="res://common/attack/hitbox_component.gd" id="3_0rg1i"]
-[ext_resource type="Script" uid="uid://q88lp87t04m5" path="res://player/player_logic/sword/sword_damage_logic.gd" id="3_1ck3f"]
+[ext_resource type="Script" uid="uid://q88lp87t04m5" path="res://player/player_logic/weapons/sword/sword_damage_logic.gd" id="3_1ck3f"]
 [ext_resource type="Script" uid="uid://bicplxw4v4t6j" path="res://common/attack/attack_data.gd" id="4_ycehv"]
 
 [sub_resource type="Resource" id="Resource_ycehv"]
