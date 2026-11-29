@@ -6,5 +6,6 @@
 [node name="AntimatterGun" type="Node2D" unique_id=629406408]
 script = ExtResource("1_b4q4x")
 
-[node name="ShotComponent" type="Node" parent="." unique_id=1254598643]
+[node name="ShotComponent" type="Node" parent="." unique_id=1254598643 node_paths=PackedStringArray("AntimatterGunNode")]
 script = ExtResource("2_guche")
+AntimatterGunNode = NodePath("..")
