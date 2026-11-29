@@ -6,10 +6,8 @@ const AMMO_SCENE = preload("res://player/player_logic/weapons/Antimatter_Gun/Amo
 @export var ammo_speed: int = 90
 @export var gun_cooldown: float = 0.2
 @export var ammo_frames: int = 11 
-var frames = 0
-var ammo: Node2D = null
 var _can_shoot := true
-var current_direction: String = ""
+var current_direction: Vector2 = Vector2.UP
 @onready var direction_component: ShotDirection = $Direction
 
 signal attaked
@@ -25,8 +23,8 @@ func _input(event) -> void:
 		await _shot()
 		
 		
-func _direction(cmp):
-	current_direction = cmp
+func _direction(direction: Vector2) -> void:
+	current_direction = direction
 
 
 func _shot(): 
@@ -42,16 +40,14 @@ func _fire() -> void:
 	var ammo := AMMO_SCENE.instantiate()
 	AntimatterGunNode.add_child(ammo)
 	ammo.global_position = AntimatterGunNode.global_position
+
+	var direction := current_direction      # снимок на момент выстрела
+	ammo.rotation = direction.angle()       # пригодится, когда у пули будет спрайт
+
 	for i in ammo_frames:
 		if not is_instance_valid(ammo):
 			return
-		match current_direction:
-			"right": ammo.global_position.x += ammo_speed
-			"left": ammo.global_position.x -= ammo_speed
-			"up": ammo.global_position.y -= ammo_speed
-			"down": ammo.global_position.y += ammo_speed
-			
-		
+		ammo.global_position += direction * ammo_speed
 		await get_tree().process_frame
 
 	ammo.queue_free()
