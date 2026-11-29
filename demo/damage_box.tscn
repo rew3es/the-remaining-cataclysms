@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://c6b1f1o3mngus"]
+
+[ext_resource type="Script" uid="uid://bqhvw622e1ott" path="res://common/attack/hitbox_component.gd" id="1_2v0ub"]
+[ext_resource type="Script" uid="uid://bicplxw4v4t6j" path="res://common/attack/attack_data.gd" id="2_q0qel"]
+
+[sub_resource type="Resource" id="Resource_xct66"]
+script = ExtResource("2_q0qel")
+metadata/_custom_type_script = "uid://bicplxw4v4t6j"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4pq2v"]
+size = Vector2(104, 104)
+
+[node name="DamageBox" type="Node2D" unique_id=1705606038]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1106202383]
+offset_left = -50.0
+offset_top = -50.0
+offset_right = 50.0
+offset_bottom = 50.0
+color = Color(1, 0, 0, 1)
+
+[node name="HitboxComponent" type="Area2D" parent="." unique_id=1481646620]
+collision_layer = 32
+collision_mask = 8
+script = ExtResource("1_2v0ub")
+attack_data = SubResource("Resource_xct66")
+metadata/_custom_type_script = "uid://bqhvw622e1ott"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent" unique_id=510464896]
+shape = SubResource("RectangleShape2D_4pq2v")
