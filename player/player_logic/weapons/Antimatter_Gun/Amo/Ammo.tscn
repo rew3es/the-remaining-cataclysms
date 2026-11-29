@@ -5,7 +5,7 @@
 
 [sub_resource type="Resource" id="Resource_tolq2"]
 script = ExtResource("2_n7y1w")
-damage = 100
+damage = 30
 metadata/_custom_type_script = "uid://bicplxw4v4t6j"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n7y1w"]
@@ -13,6 +13,8 @@ metadata/_custom_type_script = "uid://bicplxw4v4t6j"
 [node name="Ammo" type="Node2D" unique_id=1470534378]
 
 [node name="HitboxComponent" type="Area2D" parent="." unique_id=344455373]
+collision_layer = 32
+collision_mask = 16
 script = ExtResource("1_tolq2")
 attack_data = SubResource("Resource_tolq2")
 metadata/_custom_type_script = "uid://bqhvw622e1ott"
