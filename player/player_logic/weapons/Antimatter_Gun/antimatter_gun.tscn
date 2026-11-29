@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://cbwt87m6dm4ka" path="res://player/player_logic/weapons/Antimatter_Gun/antimatter_gun_general.gd" id="1_b4q4x"]
 [ext_resource type="Script" uid="uid://xggddkcfwapk" path="res://player/player_logic/weapons/Antimatter_Gun/antimatter_gun_shot_logic.gd" id="2_guche"]
 [ext_resource type="Script" uid="uid://dpiwtbjyv3w1y" path="res://player/player_logic/weapons/Antimatter_Gun/shot_direction.gd" id="3_d6s87"]
+[ext_resource type="Script" uid="uid://qstn2mdmqds4" path="res://player/player_logic/weapons/Antimatter_Gun/config.gd" id="4_5u1as"]
+[ext_resource type="Script" uid="uid://135jyyem1ln0" path="res://player/player_logic/weapons/Antimatter_Gun/reload.gd" id="5_o6yss"]
 
 [node name="AntimatterGun" type="Node2D" unique_id=629406408]
 script = ExtResource("1_b4q4x")
@@ -13,3 +15,9 @@ AntimatterGunNode = NodePath("..")
 
 [node name="Direction" type="Node" parent="ShotComponent" unique_id=214933195]
 script = ExtResource("3_d6s87")
+
+[node name="Config" type="Node" parent="." unique_id=1297489405]
+script = ExtResource("4_5u1as")
+
+[node name="ReloadComponent" type="Node" parent="." unique_id=343931305]
+script = ExtResource("5_o6yss")

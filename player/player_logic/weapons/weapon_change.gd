@@ -8,43 +8,44 @@ signal weapon_equipped(weapon: Node2D)
 signal weapon_unequipped
 
 @onready var weapon_holder = $".."
+
+var _weapons: Dictionary = {}
 var current_weapon: Node2D = null
 
-func _input(event):
-	if event.is_action_pressed("weapon_1"):
-		unequip_amg()
-		equip_sword()
-		
-	if event.is_action_pressed("weapon_2"):
-		unequip_sword()
-		equip_amg()
+func _ready() -> void:
+	_setup_weapons.call_deferred()
 
-func equip_sword():
-	if current_weapon != null:
+func _setup_weapons() -> void:
+	_weapons["sword"] = _create_weapon(SWORD_SCENE)
+	_weapons["amg"] = _create_weapon(ANTIMATTERGUN_SCENE)
+
+func _create_weapon(scene: PackedScene) -> Node2D:
+	var weapon: Node2D = scene.instantiate()
+	weapon_holder.add_child(weapon)
+	_deactivate(weapon)
+	return weapon
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("weapon_1"):
+		_switch_to("sword")
+	if event.is_action_pressed("weapon_2"):
+		_switch_to("amg")
+
+func _switch_to(id: String) -> void:
+	var next: Node2D = _weapons[id]
+	if next == current_weapon:
 		return
-		
-	current_weapon = SWORD_SCENE.instantiate()
-	weapon_holder.add_child(current_weapon)
+	if current_weapon:
+		_deactivate(current_weapon)
+		weapon_unequipped.emit()
+	current_weapon = next
+	_activate(current_weapon)
 	weapon_equipped.emit(current_weapon)
-func unequip_sword():
-	if current_weapon == null:
-		return
-		
-	weapon_unequipped.emit()
-	current_weapon.queue_free()
-	current_weapon = null
-	
-func equip_amg(): # amg = Anti-Matter Gun 
-	if current_weapon != null:
-		return
-		
-	current_weapon = ANTIMATTERGUN_SCENE.instantiate()
-	weapon_holder.add_child(current_weapon)
-	weapon_equipped.emit(current_weapon)
-func unequip_amg():
-	if current_weapon == null:
-		return
-		
-	weapon_unequipped.emit()
-	current_weapon.queue_free()
-	current_weapon = null
+
+func _activate(weapon: Node2D) -> void:
+	weapon.visible = true
+	weapon.process_mode = Node.PROCESS_MODE_INHERIT
+
+func _deactivate(weapon: Node2D) -> void:
+	weapon.visible = false
+	weapon.process_mode = Node.PROCESS_MODE_DISABLED

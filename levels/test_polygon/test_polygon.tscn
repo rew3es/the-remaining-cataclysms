@@ -242,3 +242,14 @@ quantity = 3
 [node name="PickupItem4" parent="." unique_id=867575776 instance=ExtResource("12_bktib")]
 position = Vector2(749, 309)
 item_data = ExtResource("14_6weki")
+
+[node name="Label" type="Label" parent="." unique_id=711925220]
+offset_left = -1010.0
+offset_top = 577.0
+offset_right = -338.0
+offset_bottom = 697.0
+scale = Vector2(1.4978878, 1.7314231)
+text = "ДЛЯ ТОГО ЧТОБЫ ВКЛЮЧИТЬ МЕЧ НАЖМИ 1
+ДЛЯ ТОГО ЧТОБЫ ВКЛЮЧИТЬ ПУШКУ НАЖМИ 2
+У ПУШКИ ВСЕГО !) ПАТРОНОВ. ЧТОБЫ ПЕРЕЗАРЯДИТСЯ НАЖМИ R
+(сейчас у пушки есть только слабая атака на ctrl или левую кнопку мыши)"
