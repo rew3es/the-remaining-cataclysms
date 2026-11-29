@@ -2,12 +2,16 @@
 
 [ext_resource type="Script" uid="uid://baqwstis50bw7" path="res://hud/hud.gd" id="1_6ca3a"]
 [ext_resource type="PackedScene" uid="uid://behg6t5tyig1" path="res://hud/slot_ui.tscn" id="2_2gk58"]
+[ext_resource type="PackedScene" uid="uid://cl2i5uaixdce6" path="res://common/inventory/inventory_slot_ui.tscn" id="3_318vg"]
 
-[node name="HUD" type="CanvasLayer" unique_id=740917260 node_paths=PackedStringArray("health_bar", "slots_container")]
+[node name="HUD" type="CanvasLayer" unique_id=740917260 node_paths=PackedStringArray("health_bar", "slots_container", "inventory_panel", "inventory_grid")]
 script = ExtResource("1_6ca3a")
 health_bar = NodePath("RootControl/MarginContainer/ProgressBar")
 slots_container = NodePath("RootControl/MarginContainer/SlotsContainer")
 slot_ui_scene = ExtResource("2_2gk58")
+inventory_panel = NodePath("RootControl/InventoryPanel")
+inventory_grid = NodePath("RootControl/InventoryPanel/MarginContainer/InventoryGrid")
+inventory_slot_ui_scene = ExtResource("3_318vg")
 
 [node name="RootControl" type="Control" parent="." unique_id=96694077]
 layout_mode = 3
@@ -41,3 +45,25 @@ theme_override_font_sizes/font_size = 50
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 0
+
+[node name="InventoryPanel" type="PanelContainer" parent="RootControl" unique_id=1272267611]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="RootControl/InventoryPanel" unique_id=798842243]
+layout_mode = 2
+
+[node name="InventoryGrid" type="GridContainer" parent="RootControl/InventoryPanel/MarginContainer" unique_id=1833966828]
+layout_mode = 2
+columns = 5

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ConsumableItem" format=3 uid="uid://cxkh357uh3yv6"]
+
+[ext_resource type="Script" uid="uid://cqnialt30nkp6" path="res://common/inventory/consumable_item.gd" id="1_fl3um"]
+[ext_resource type="Texture2D" uid="uid://c4qicgsxyea3j" path="res://common/inventory/items/images/bandage.png" id="1_h23n0"]
+
+[resource]
+script = ExtResource("1_fl3um")
+heal_amount = 15
+id = "bandage"
+title = "Bandage"
+description = "A bandage adds a small amount of health to legs or arms."
+icon = ExtResource("1_h23n0")
+max_stack = 10
+metadata/_custom_type_script = "uid://cqnialt30nkp6"

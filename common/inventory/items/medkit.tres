@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ConsumableItem" format=3 uid="uid://die0pgiwg1kdn"]
+
+[ext_resource type="Script" uid="uid://cqnialt30nkp6" path="res://common/inventory/consumable_item.gd" id="1_0mscr"]
+[ext_resource type="Texture2D" uid="uid://de7w6reysxtn8" path="res://common/inventory/items/images/medkit.png" id="1_lcmf8"]
+
+[resource]
+script = ExtResource("1_0mscr")
+heal_amount = 100
+id = "medkit"
+title = "Large first-aid kit"
+description = "Fully restores health. Occupies a separate slot."
+icon = ExtResource("1_lcmf8")
+stackable = false
+max_stack = 1
+metadata/_custom_type_script = "uid://cqnialt30nkp6"

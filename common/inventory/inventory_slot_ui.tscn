@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://cl2i5uaixdce6"]
+
+[ext_resource type="Script" uid="uid://d0mp8mcj3wsl4" path="res://common/inventory/inventory_slot_ui.gd" id="1_buorp"]
+
+[node name="InventorySlotUI" type="Button" unique_id=1468253891]
+custom_minimum_size = Vector2(128, 128)
+offset_right = 8.0
+offset_bottom = 8.0
+script = ExtResource("1_buorp")
+
+[node name="Icon" type="TextureRect" parent="." unique_id=1517459685]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="QuantityLabel" type="Label" parent="." unique_id=97213238]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+horizontal_alignment = 2
+vertical_alignment = 2

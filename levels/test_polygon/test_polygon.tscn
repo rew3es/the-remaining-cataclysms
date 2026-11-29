@@ -11,6 +11,9 @@
 [ext_resource type="PackedScene" uid="uid://ctbmhtpejjdfb" path="res://player/camera/camera.tscn" id="9_5bhgj"]
 [ext_resource type="PackedScene" uid="uid://b2x5pwrrioqr1" path="res://hud/hud.tscn" id="10_dwkox"]
 [ext_resource type="PackedScene" uid="uid://c6b1f1o3mngus" path="res://demo/damage_box.tscn" id="11_vor88"]
+[ext_resource type="PackedScene" uid="uid://l8co6gt65hns" path="res://common/inventory/pickup_item.tscn" id="12_bktib"]
+[ext_resource type="Resource" uid="uid://cxkh357uh3yv6" path="res://common/inventory/items/bandage.tres" id="13_0qwmb"]
+[ext_resource type="Resource" uid="uid://die0pgiwg1kdn" path="res://common/inventory/items/medkit.tres" id="14_6weki"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q4ady"]
 
@@ -194,7 +197,6 @@ position = Vector2(1215, -357)
 
 [node name="player" parent="sort_object" unique_id=9046938 groups=["effect"] instance=ExtResource("3_fiuai")]
 position = Vector2(626, 309)
-collision_layer = 2
 collision_mask = 5
 
 [node name="stone" parent="sort_object" unique_id=1340643961 instance=ExtResource("8_mwfb5")]
@@ -222,3 +224,21 @@ player = NodePath("../sort_object/player")
 
 [node name="DamageBox" parent="." unique_id=1705606038 instance=ExtResource("11_vor88")]
 position = Vector2(-136, -623)
+
+[node name="PickupItem" parent="." unique_id=1532164102 instance=ExtResource("12_bktib")]
+position = Vector2(-919, -889)
+item_data = ExtResource("13_0qwmb")
+quantity = 5
+
+[node name="PickupItem2" parent="." unique_id=1277881084 instance=ExtResource("12_bktib")]
+position = Vector2(-287, -946)
+item_data = ExtResource("14_6weki")
+
+[node name="PickupItem3" parent="." unique_id=1599919830 instance=ExtResource("12_bktib")]
+position = Vector2(840, 71)
+item_data = ExtResource("13_0qwmb")
+quantity = 3
+
+[node name="PickupItem4" parent="." unique_id=867575776 instance=ExtResource("12_bktib")]
+position = Vector2(749, 309)
+item_data = ExtResource("14_6weki")

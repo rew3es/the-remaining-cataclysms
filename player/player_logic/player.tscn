@@ -44,6 +44,7 @@
 [ext_resource type="Script" uid="uid://bu8ql5ppe2lul" path="res://common/health/health_component.gd" id="42_rwrl3"]
 [ext_resource type="Script" uid="uid://c5yuxjxj8dkyo" path="res://common/health/health_slot.gd" id="43_5p4bi"]
 [ext_resource type="Script" uid="uid://ca26b66iriv1m" path="res://common/attack/hurtbox_component.gd" id="44_ghpp3"]
+[ext_resource type="Script" uid="uid://c2ju1er08byh" path="res://common/inventory/inventory_component.gd" id="45_rwrl3"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pby22"]
 radius = 4.9999995
@@ -199,9 +200,11 @@ metadata/_custom_type_script = "uid://c5yuxjxj8dkyo"
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4pq2v"]
 size = Vector2(142, 185)
 
-[node name="player" type="CharacterBody2D" unique_id=9046938 node_paths=PackedStringArray("health_component") groups=["player"]]
+[node name="player" type="CharacterBody2D" unique_id=9046938 node_paths=PackedStringArray("health_component", "inventory_component") groups=["player"]]
+collision_layer = 2
 script = ExtResource("1_0n4js")
 health_component = NodePath("HealthComponent")
+inventory_component = NodePath("InventoryComponent")
 
 [node name="player_collision" type="CollisionShape2D" parent="." unique_id=802244932]
 position = Vector2(0, 31)
@@ -253,3 +256,7 @@ metadata/_custom_type_script = "uid://ca26b66iriv1m"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" unique_id=741705660]
 position = Vector2(-2, -56.5)
 shape = SubResource("RectangleShape2D_4pq2v")
+
+[node name="InventoryComponent" type="Node" parent="." unique_id=485840293]
+script = ExtResource("45_rwrl3")
+metadata/_custom_type_script = "uid://c2ju1er08byh"
