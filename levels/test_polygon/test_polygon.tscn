@@ -137,7 +137,7 @@ sources/5 = SubResource("TileSetAtlasSource_5bhgj")
 
 [node name="test_polygon" type="Node2D" unique_id=1268673865]
 
-[node name="bariers" type="StaticBody2D" parent="." unique_id=1681456185]
+[node name="bariers" type="StaticBody2D" parent="." unique_id=1681456185 groups=["environment"]]
 
 [node name="forward_barier" type="CollisionShape2D" parent="bariers" unique_id=1244592473]
 position = Vector2(-1, -1035)

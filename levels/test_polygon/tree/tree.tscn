@@ -5,7 +5,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lka6g"]
 size = Vector2(191, 48.5)
 
-[node name="tree" type="StaticBody2D" unique_id=2036341668]
+[node name="tree" type="StaticBody2D" unique_id=2036341668 groups=["environment"]]
 
 [node name="tree" type="Sprite2D" parent="." unique_id=615323770]
 texture = ExtResource("1_yvdyc")
