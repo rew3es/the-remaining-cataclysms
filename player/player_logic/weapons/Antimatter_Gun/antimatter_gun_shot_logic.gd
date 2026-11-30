@@ -55,10 +55,3 @@ func _spawn_ammo() -> void:
 	bullet.setup(current_direction, config_example.ammo_speed, config_example.ammo_frames / 60.0)
 	config_example.AntimatterGunNode.add_child(bullet)
 	bullet.global_position = config_example.AntimatterGunNode.global_position
-
-func _move_bullet():
-	for i in config_example.ammo_frames:
-			if not is_instance_valid(ammo) or ammo.is_queued_for_deletion():
-				break
-			ammo.global_position += direction * config_example.ammo_speed
-			await get_tree().process_frame
