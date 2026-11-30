@@ -15,9 +15,10 @@ script = ExtResource("2_guche")
 [node name="Direction" type="Node" parent="ShotComponent" unique_id=214933195]
 script = ExtResource("3_d6s87")
 
-[node name="Config" type="Node" parent="." unique_id=1297489405 node_paths=PackedStringArray("AntimatterGunNode")]
+[node name="Config" type="Node" parent="." unique_id=1297489405 node_paths=PackedStringArray("AntimatterGunNode", "AntimattericSHL")]
 script = ExtResource("4_5u1as")
 AntimatterGunNode = NodePath("..")
+AntimattericSHL = NodePath("../ShotComponent")
 
 [node name="ReloadComponent" type="Node" parent="." unique_id=343931305]
 script = ExtResource("5_o6yss")

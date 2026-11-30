@@ -30,11 +30,8 @@ func _fast_shot():
 func _powerful_shot():
 	await _shot(config_example.power_gun_cooldown, 3, config_example.bust_interval)
 
-		
-
 func _direction(_direction_p: Vector2) -> void:
 	current_direction = _direction_p
-
 
 func _shot(parameter_gun_cooldown: float, times: int, interval):
 	if not _can_shoot or Reload_comp.is_reloading: return
@@ -44,24 +41,20 @@ func _shot(parameter_gun_cooldown: float, times: int, interval):
 		_fire(times, interval)
 		await get_tree().create_timer(parameter_gun_cooldown).timeout
 		_can_shoot = true
-	
+		
 func _fire(shots: int, interval: float) -> void:
 	for _shot_index in shots:
 		if ammos_available <= 0:
 			break
 		ammos_available -= 1
-		_initialization()
-		await _move_bullet()
-		if is_instance_valid(ammo) and not ammo.is_queued_for_deletion():
-			ammo.queue_free()
-		await get_tree().create_timer(interval).timeout 
+		_spawn_ammo()
+		await get_tree().create_timer(interval).timeout
 
-func _initialization():
-	ammo = AMMO_SCENE.instantiate()
-	config_example.AntimatterGunNode.add_child(ammo)
-	ammo.global_position = config_example.AntimatterGunNode.global_position
-	direction = current_direction
-	ammo.rotation = direction.angle()
+func _spawn_ammo() -> void:
+	var bullet := AMMO_SCENE.instantiate() as Ammo
+	bullet.setup(current_direction, config_example.ammo_speed, config_example.ammo_frames / 60.0)
+	config_example.AntimatterGunNode.add_child(bullet)
+	bullet.global_position = config_example.AntimatterGunNode.global_position
 
 func _move_bullet():
 	for i in config_example.ammo_frames:
