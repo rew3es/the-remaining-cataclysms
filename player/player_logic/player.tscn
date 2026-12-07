@@ -44,7 +44,9 @@
 [ext_resource type="Script" uid="uid://c5yuxjxj8dkyo" path="res://common/health/health_slot.gd" id="43_5p4bi"]
 [ext_resource type="Script" uid="uid://ca26b66iriv1m" path="res://common/attack/hurtbox_component.gd" id="44_ghpp3"]
 [ext_resource type="Script" uid="uid://c2ju1er08byh" path="res://common/inventory/inventory_component.gd" id="45_rwrl3"]
+[ext_resource type="PackedScene" uid="uid://c36qrlydhvyw5" path="res://player/player_logic/weapons/sword/sword.tscn" id="46_ghpp3"]
 [ext_resource type="Script" uid="uid://cb7w3fk4xvvg1" path="res://player/player_logic/weapons/weapon_change.gd" id="46_rwrl3"]
+[ext_resource type="PackedScene" uid="uid://cnoxh2d15fy0h" path="res://player/player_logic/weapons/Antimatter_Gun/antimatter_gun.tscn" id="47_rc36b"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pby22"]
 radius = 4.9999995
@@ -259,3 +261,5 @@ metadata/_custom_type_script = "uid://c2ju1er08byh"
 
 [node name="ChangeWeaponComponent" type="Node" parent="." unique_id=1054385180]
 script = ExtResource("46_rwrl3")
+First_weapon = ExtResource("47_rc36b")
+Second_weapon = ExtResource("46_ghpp3")

@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://iio4y1ovxslm"]
+
+[ext_resource type="Script" uid="uid://jq5xxsqpft8g" path="res://player/player_logic/weapons/legacy/weapon_selector/available_selection.gd" id="1_o5u3a"]
+
+[node name="WeaponSelector" type="Node2D" unique_id=538705188]
+script = ExtResource("1_o5u3a")
+
+[node name="Control" type="Control" parent="." unique_id=1164310172]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="first_weapon" type="Button" parent="Control" unique_id=22487968]
+layout_mode = 0
+offset_left = -556.0
+offset_top = -116.99999
+offset_right = -532.0
+offset_bottom = -92.99999
+scale = Vector2(10, 10)
+
+[node name="second_weapon" type="Button" parent="Control" unique_id=276336594]
+layout_mode = 0
+offset_left = 286.00003
+offset_top = -117.0
+offset_right = 310.00003
+offset_bottom = -93.0
+scale = Vector2(10, 10)
+
+[connection signal="mouse_entered" from="Control/first_weapon" to="." method="_on_first_weapon_mouse_entered"]
+[connection signal="mouse_exited" from="Control/first_weapon" to="." method="_on_first_weapon_mouse_exited"]
+[connection signal="mouse_entered" from="Control/second_weapon" to="." method="_on_second_weapon_mouse_entered"]
+[connection signal="mouse_exited" from="Control/second_weapon" to="." method="_on_second_weapon_mouse_exited"]

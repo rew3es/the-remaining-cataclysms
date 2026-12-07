@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://l8co6gt65hns" path="res://common/inventory/pickup_item.tscn" id="12_bktib"]
 [ext_resource type="Resource" uid="uid://cxkh357uh3yv6" path="res://common/inventory/items/bandage.tres" id="13_0qwmb"]
 [ext_resource type="Resource" uid="uid://die0pgiwg1kdn" path="res://common/inventory/items/medkit.tres" id="14_6weki"]
+[ext_resource type="PackedScene" uid="uid://b0o32vbpjbfex" path="res://player/temp_UI/temp_UI.tscn" id="15_6weki"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q4ady"]
 
@@ -243,13 +244,5 @@ quantity = 3
 position = Vector2(749, 309)
 item_data = ExtResource("14_6weki")
 
-[node name="Label" type="Label" parent="." unique_id=711925220]
-offset_left = -1010.0
-offset_top = 577.0
-offset_right = -338.0
-offset_bottom = 697.0
-scale = Vector2(1.4978878, 1.7314231)
-text = "ДЛЯ ТОГО ЧТОБЫ ВКЛЮЧИТЬ МЕЧ НАЖМИ 1
-ДЛЯ ТОГО ЧТОБЫ ВКЛЮЧИТЬ ПУШКУ НАЖМИ 2
-У ПУШКИ ВСЕГО 30  ПАТРОНОВ. ЧТОБЫ ПЕРЕЗАРЯДИТСЯ НАЖМИ R
-(сейчас у пушки есть только слабая атака на ctrl или левую кнопку мыши)"
+[node name="CanvasLayer" parent="." unique_id=56532125 node_paths=PackedStringArray("player") instance=ExtResource("15_6weki")]
+player = NodePath("../sort_object/player")

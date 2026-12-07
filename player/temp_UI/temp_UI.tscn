@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://b0o32vbpjbfex"]
+
+[ext_resource type="Script" uid="uid://c35prwtitc7jg" path="res://player/temp_UI/temp_ui.gd" id="1_oa7it"]
+[ext_resource type="Script" uid="uid://bpv2j2qxxqni7" path="res://levels/test_polygon/label.gd" id="1_t25ul"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=56532125]
+script = ExtResource("1_oa7it")
+
+[node name="Label" type="Label" parent="." unique_id=317607754]
+offset_left = 16.0
+offset_top = 895.0
+offset_right = 688.0
+offset_bottom = 1015.0
+scale = Vector2(1.4978878, 1.7314231)
+text = "ДЛЯ ТОГО ЧТОБЫ ВКЛЮЧИТЬ МЕЧ НАЖМИ 1
+ДЛЯ ТОГО ЧТОБЫ ВКЛЮЧИТЬ ПУШКУ НАЖМИ 2
+У ПУШКИ ВСЕГО 30  ПАТРОНОВ. ЧТОБЫ ПЕРЕЗАРЯДИТСЯ НАЖМИ R
+(сейчас у пушки есть только слабая атака на ctrl или левую кнопку мыши)"
+script = ExtResource("1_t25ul")
