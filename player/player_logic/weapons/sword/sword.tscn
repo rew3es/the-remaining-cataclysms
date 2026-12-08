@@ -42,9 +42,3 @@ metadata/_custom_type_script = "uid://bqhvw622e1ott"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent" unique_id=367192893]
 position = Vector2(0.5, -69.5)
 shape = SubResource("RectangleShape2D_4pq2v")
-
-[node name="ColorRect" type="ColorRect" parent="HitboxComponent/CollisionShape2D" unique_id=2050809183]
-offset_left = -41.5
-offset_top = -82.5
-offset_right = 40.0
-offset_bottom = 40.0

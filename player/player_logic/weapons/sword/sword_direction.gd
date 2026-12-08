@@ -44,12 +44,12 @@ func _attack_forward(type: String):
 func _attack_back(type: String):
 	match type:
 		"fast":     await _sweep(Vector2.DOWN, 150.0,  135.0, 10)
-		"powerful": await _sweep(Vector2.DOWN, 250.0, -135.0, 20)  # проверить знак!
+		"powerful": await _sweep(Vector2.DOWN, 250.0, -135.0, 20) 
 func _attack_right(type: String):
 	match type:
 		"fast":     await _sweep(Vector2.RIGHT, 150.0, 0.0, 10)
 		"powerful": await _sweep(Vector2.RIGHT, 250.0, 0.0, 20)
 func _attack_left(type: String):
 	match type:
-		"fast":     await _sweep(Vector2.LEFT, 150.0, 0.0, 10)  # или RIGHT/150
+		"fast":     await _sweep(Vector2.LEFT, 150.0, 0.0, 10)  
 		"powerful": await _sweep(Vector2.LEFT, 250.0, 0.0, 20)
