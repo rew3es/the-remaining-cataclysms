@@ -30,8 +30,10 @@ window/stretch/aspect="expand"
 [file_customization]
 
 folder_colors={
-"res://player/player_logic/weapons/Antimatter_Gun/": "orange",
-"res://player/player_logic/weapons/legacy/": "gray",
+"res://player/": "green",
+"res://player/player_logic/weapons/": "red",
+"res://player/player_logic/weapons/Antimatter_Gun/": "pink",
+"res://player/player_logic/weapons/legacy/": "purple",
 "res://player/player_logic/weapons/sword/": "red"
 }
 

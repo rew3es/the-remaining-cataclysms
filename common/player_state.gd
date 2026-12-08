@@ -10,6 +10,7 @@ var current_health: int = 100
 var max_health: int = 100
 var health_slots: Array[HealthSlot] = []
 var inventory: InventoryComponent = null
+var can_player_attack_now := true
 
 func register_health_slots(slots: Array[HealthSlot]) -> void:
 	health_slots = slots

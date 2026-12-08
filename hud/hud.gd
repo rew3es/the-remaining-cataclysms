@@ -31,6 +31,7 @@ func _ready() -> void:
 	
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("toggle_inventory") and inventory_panel:
+		PlayerState.can_player_attack_now = not PlayerState.can_player_attack_now # ДОБАВЛЕНО СТАСОМ !!!!!!!!!!
 		inventory_panel.visible = not inventory_panel.visible
 		get_viewport().set_input_as_handled()
 
