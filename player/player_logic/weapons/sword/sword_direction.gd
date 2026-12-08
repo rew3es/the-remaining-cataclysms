@@ -2,6 +2,8 @@ extends Node
 class_name SwordDirection
 var sword_logic: SwordLogic
 var hitbox_collision: CollisionShape2D
+const REST_ROTATION_DEG := 90.0
+const HOLD_AFTER_SWEEP  := 0.1
 func setup_logic(logic_ref: SwordLogic):
 	hitbox_collision = logic_ref.Hitbox_collision
 	sword_logic = logic_ref
@@ -22,35 +24,32 @@ func _mouse_possition_detect():
 			return "down"
 		else: return "up"
 
-func _general_attack(transform_component: String, transform_position: int, transform_position_degree: float, transform_position_return: int,  transform_rotation_degree_return: float, frame_value: int):
-	var itt = 1
-	var varalignment: float = 10.0 / frame_value
-	while itt <= frame_value:
-		if(transform_component == "x"): hitbox_collision.global_position.x += transform_position * varalignment
-		elif(transform_component == "y"): hitbox_collision.global_position.y += transform_position * varalignment
-		hitbox_collision.global_rotation_degrees += transform_position_degree * varalignment
+func _sweep(axis: Vector2, reach: float, sweep_degrees: float, frames: int) -> void:
+	var step := reach / frames
+	var rotation_step := sweep_degrees / frames
+	for _i in frames:
+		hitbox_collision.global_position += axis * step
+		hitbox_collision.global_rotation_degrees += rotation_step
 		await get_tree().process_frame
-		itt += 1
-	await get_tree().create_timer(0.1).timeout
-	if(transform_component == "x"): hitbox_collision.global_position.x -= transform_position_return
-	elif(transform_component == "y"): hitbox_collision.global_position.y -= transform_position_return
-	hitbox_collision.global_rotation_degrees = transform_rotation_degree_return 
+	await get_tree().create_timer(HOLD_AFTER_SWEEP).timeout
+	hitbox_collision.global_position -= axis * reach
+	hitbox_collision.global_rotation_degrees = REST_ROTATION_DEG
 
 
 
 func _attack_forward(type: String):
 	match type:
-		"fast": await _general_attack("y", -15, -13.5, -150, 90, 10) 
-		"powerful": await _general_attack("y", -25, -13.5, -250, 90, 20)
+		"fast":     await _sweep(Vector2.UP,   150.0, -135.0, 10)
+		"powerful": await _sweep(Vector2.UP,   250.0, -135.0, 20)
 func _attack_back(type: String):
 	match type:
-		"fast": await _general_attack("y", 15, 13.5, 150, 90, 10)
-		"powerful": await _general_attack("y", 25, -13.5, 250, 90, 20)
+		"fast":     await _sweep(Vector2.DOWN, 150.0,  135.0, 10)
+		"powerful": await _sweep(Vector2.DOWN, 250.0, -135.0, 20)  # проверить знак!
 func _attack_right(type: String):
 	match type:
-		"fast": await _general_attack("x", 15, 0, 150, 90, 10)
-		"powerful": await _general_attack("x", 25, 0, 250, 90, 20)
+		"fast":     await _sweep(Vector2.RIGHT, 150.0, 0.0, 10)
+		"powerful": await _sweep(Vector2.RIGHT, 250.0, 0.0, 20)
 func _attack_left(type: String):
 	match type:
-		"fast": await _general_attack("x", -15, 0, -150, 90, 10)
-		"powerful": await _general_attack("x", -25, 0, -250, 90, 20)
+		"fast":     await _sweep(Vector2.LEFT, 150.0, 0.0, 10)  # или RIGHT/150
+		"powerful": await _sweep(Vector2.LEFT, 250.0, 0.0, 20)
