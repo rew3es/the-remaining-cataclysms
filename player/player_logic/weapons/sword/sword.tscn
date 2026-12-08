@@ -5,6 +5,17 @@
 [ext_resource type="Script" uid="uid://q88lp87t04m5" path="res://player/player_logic/weapons/sword/sword_damage_logic.gd" id="3_1ck3f"]
 [ext_resource type="Script" uid="uid://bicplxw4v4t6j" path="res://common/attack/attack_data.gd" id="4_ycehv"]
 
+[sub_resource type="Resource" id="Resource_4jbf1"]
+script = ExtResource("4_ycehv")
+damage = 50
+metadata/_custom_type_script = "uid://bicplxw4v4t6j"
+
+[sub_resource type="Resource" id="Resource_nugat"]
+script = ExtResource("4_ycehv")
+damage = 80
+knockback_force = 400.0
+metadata/_custom_type_script = "uid://bicplxw4v4t6j"
+
 [sub_resource type="Resource" id="Resource_ycehv"]
 script = ExtResource("4_ycehv")
 knockback_force = 1000.0
@@ -15,6 +26,8 @@ size = Vector2(81, 161)
 
 [node name="Sword" type="Node2D" unique_id=478413639]
 script = ExtResource("1_spjsr")
+fast_attack = SubResource("Resource_4jbf1")
+powerful_attack = SubResource("Resource_nugat")
 
 [node name="SwordComponent" type="Node" parent="." unique_id=1502887416]
 script = ExtResource("3_1ck3f")

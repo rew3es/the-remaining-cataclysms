@@ -10,7 +10,7 @@ func _ready() -> void:
 	
 	PlayerState.player_died.connect(_on_player_died)
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if is_player_died or not is_instance_valid(player):
 		return
 		
