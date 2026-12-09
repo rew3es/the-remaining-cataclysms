@@ -209,6 +209,7 @@ health_component = NodePath("HealthComponent")
 inventory_component = NodePath("InventoryComponent")
 
 [node name="player_collision" type="CollisionShape2D" parent="." unique_id=802244932]
+visible = false
 position = Vector2(0, 31)
 scale = Vector2(-9.529907, 2.204301)
 shape = SubResource("CircleShape2D_pby22")
@@ -246,6 +247,7 @@ slots = Array[ExtResource("43_5p4bi")]([SubResource("Resource_xct66"), SubResour
 metadata/_custom_type_script = "uid://bu8ql5ppe2lul"
 
 [node name="HurtboxComponent" type="Area2D" parent="." unique_id=207342792]
+visible = false
 collision_layer = 8
 collision_mask = 32
 script = ExtResource("44_ghpp3")
