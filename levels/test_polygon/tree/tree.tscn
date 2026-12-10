@@ -5,6 +5,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lka6g"]
 size = Vector2(191, 48.5)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_lka6g"]
+radius = 128.5496
+
 [node name="tree" type="StaticBody2D" unique_id=2036341668 groups=["environment"]]
 
 [node name="tree" type="Sprite2D" parent="." unique_id=615323770]
@@ -14,3 +17,9 @@ offset = Vector2(-215, -650)
 
 [node name="tree_collision" type="CollisionShape2D" parent="." unique_id=1888233260]
 shape = SubResource("RectangleShape2D_lka6g")
+
+[node name="RestrictedArea" type="Area2D" parent="." unique_id=785473637 groups=["restricted_area"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RestrictedArea" unique_id=1494224594]
+scale = Vector2(1.9265386, 0.7378541)
+shape = SubResource("CircleShape2D_lka6g")

@@ -42,11 +42,22 @@ func _process(_delta: float) -> void:
 			overlapsed[obj] = false
 "
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_c6nfn"]
+radius = 201.26556
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oul6g"]
 size = Vector2(241.16809, 40.115715)
 
 [node name="house" type="StaticBody2D" unique_id=1169891165 groups=["environment"]]
 script = SubResource("GDScript_c6nfn")
+
+[node name="RestrictedArea" type="Area2D" parent="." unique_id=1830208511 groups=["restricted_area"]]
+position = Vector2(-10.999998, 13)
+scale = Vector2(1.3641936, 1.2164799)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RestrictedArea" unique_id=1362916342]
+scale = Vector2(0.7814102, 0.34308243)
+shape = SubResource("CircleShape2D_c6nfn")
 
 [node name="house_ai_sprite" type="Sprite2D" parent="." unique_id=996364045]
 position = Vector2(-11.100006, -168.7)
