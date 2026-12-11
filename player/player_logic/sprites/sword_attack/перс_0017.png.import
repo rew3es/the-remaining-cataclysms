@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dynong0a87r6m"
-path="res://.godot/imported/перс_0004.png-69ef6a8a8294078fb9816c48c5a99b5d.ctex"
+uid="uid://bk6cla1fqiaqv"
+path="res://.godot/imported/перс_0017.png-97c257a4c5907d3c8a640da49e5c14f5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://player/player_logic/sprites/attack/перс_0004.png"
-dest_files=["res://.godot/imported/перс_0004.png-69ef6a8a8294078fb9816c48c5a99b5d.ctex"]
+source_file="res://player/player_logic/sprites/sword_attack/перс_0017.png"
+dest_files=["res://.godot/imported/перс_0017.png-97c257a4c5907d3c8a640da49e5c14f5.ctex"]
 
 [params]
 

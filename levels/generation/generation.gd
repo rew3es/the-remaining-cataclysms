@@ -6,7 +6,7 @@ class_name EnvironmentGeneration
 ## Ограничение появления обьектов - чем больше число - тем меньше обьектов на карте. Оптимальное значение 200
 @export var spawn_limiter: int = 175
 ## Минимальная дистанция между обьектами при спавне
-@export var min_distance_e: float = 250
+@export var min_distance_e: float = 1000
 
 func _ready() -> void:
 	spawn_area.global_position = global_position

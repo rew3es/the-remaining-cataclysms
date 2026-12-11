@@ -39,7 +39,7 @@ sources/5 = SubResource("TileSetAtlasSource_5bhgj")
 [sub_resource type="Resource" id="Resource_vor88"]
 script = ExtResource("12_0qwmb")
 object_scene = ExtResource("1_fiuai")
-object_spawnrate = 0.35
+object_spawnrate = 0.36
 metadata/_custom_type_script = "uid://8liho0kjs3cb"
 
 [sub_resource type="Resource" id="Resource_bktib"]

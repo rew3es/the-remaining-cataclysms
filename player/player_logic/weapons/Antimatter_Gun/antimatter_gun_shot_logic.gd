@@ -11,10 +11,10 @@ var current_direction: Vector2 = Vector2.UP
 @onready var ammos_available: int = config_example.magazine_capacity
 var ammo
 var direction
-signal attaked
+signal attacked
 
 func _ready() -> void: #сцена подгружается когда игрок нажимает на цифру 2, и выгружается когда игрок нажимает на цифру 1
-	if config_example.AntimatterGunNode == null:
+	if config_example.WeaponNode == null:
 		return
 	direction_component.current_mouse_position.connect(_direction)
 	AntimatterGeneral.fast_antimatter_gun_shot.connect(_fast_shot)
@@ -36,7 +36,7 @@ func _direction(_direction_p: Vector2) -> void:
 func _shot(parameter_gun_cooldown: float, times: int, interval):
 	if not _can_shoot or Reload_comp.is_reloading: return
 	if ammos_available > 0:
-		attaked.emit() 
+		attacked.emit() 
 		_can_shoot = false
 		_fire(times, interval)
 		await get_tree().create_timer(parameter_gun_cooldown).timeout
@@ -53,5 +53,5 @@ func _fire(shots: int, interval: float) -> void:
 func _spawn_ammo() -> void:
 	var bullet := AMMO_SCENE.instantiate() as Ammo
 	bullet.setup(current_direction, config_example.ammo_speed, config_example.ammo_frames / 60.0)
-	config_example.AntimatterGunNode.add_child(bullet)
-	bullet.global_position = config_example.AntimatterGunNode.global_position
+	config_example.WeaponNode.add_child(bullet)
+	bullet.global_position = config_example.WeaponNode.global_position

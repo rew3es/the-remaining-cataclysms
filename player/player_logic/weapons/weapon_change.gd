@@ -3,6 +3,7 @@ class_name WeaponChanger
 
 @export var First_weapon: PackedScene
 @export var Second_weapon: PackedScene
+@export var Third_weapon: PackedScene
 
 signal weapon_equipped(weapon: Node2D)
 signal weapon_unequipped
@@ -19,6 +20,7 @@ func _ready() -> void:
 func _setup_weapons() -> void:
 	_weapons["first"] = _create_weapon(First_weapon)
 	_weapons["second"] = _create_weapon(Second_weapon)
+	_weapons["third"] = _create_weapon(Third_weapon)
 	weapon_created.emit()
 
 func _create_weapon(scene: PackedScene) -> Node2D:
@@ -35,6 +37,9 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("weapon_2"):
 		_switch_to("second")
 		print("2 button calls: switch weapon to " + weapon_name[1])
+	if event.is_action_pressed("weapon_3"):
+		_switch_to("third")
+		print("3 button calls: switch weapon to " + weapon_name[2])
 		
 
 func _switch_to(id: String) -> void:

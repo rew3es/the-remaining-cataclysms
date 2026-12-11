@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://djlh2unxt6w2r"]
+
+[ext_resource type="Script" uid="uid://2126a4g73ylr" path="res://player/player_logic/weapons/test_magic_weapon/MagicStickGeneral.gd" id="1_aw44i"]
+[ext_resource type="Script" uid="uid://bqhvw622e1ott" path="res://common/attack/hitbox_component.gd" id="2_cjhrp"]
+[ext_resource type="Script" uid="uid://bicplxw4v4t6j" path="res://common/attack/attack_data.gd" id="3_cjhrp"]
+[ext_resource type="Script" uid="uid://dpiwtbjyv3w1y" path="res://player/player_logic/weapons/Antimatter_Gun/shot_direction.gd" id="4_4ip76"]
+
+[sub_resource type="Resource" id="Resource_aw44i"]
+script = ExtResource("3_cjhrp")
+damage = 40
+knockback_force = 150.0
+metadata/_custom_type_script = "uid://bicplxw4v4t6j"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4ip76"]
+size = Vector2(59.999985, 136.65457)
+
+[node name="MagicStick" type="Node2D" unique_id=1496178579 node_paths=PackedStringArray("hitbox", "collision", "direction_component")]
+script = ExtResource("1_aw44i")
+hitbox = NodePath("HitboxComponent")
+collision = NodePath("HitboxComponent/CollisionShape2D")
+direction_component = NodePath("Direction")
+
+[node name="HitboxComponent" type="Area2D" parent="." unique_id=1993147066]
+collision_layer = 32
+collision_mask = 16
+script = ExtResource("2_cjhrp")
+attack_data = SubResource("Resource_aw44i")
+metadata/_custom_type_script = "uid://bqhvw622e1ott"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent" unique_id=406586226]
+position = Vector2(-1, 0)
+scale = Vector2(1.0000002, 1.0000002)
+shape = SubResource("RectangleShape2D_4ip76")
+
+[node name="Polygon2D" type="Polygon2D" parent="HitboxComponent/CollisionShape2D" unique_id=2123503003]
+color = Color(0.7921569, 0.4392157, 0.47058824, 1)
+polygon = PackedVector2Array(-0.99999976, 66.999985, 31.999992, -0.99999976, -0.99999976, -71.999985, -29.999992, 0)
+
+[node name="Direction" type="Node" parent="." unique_id=1218202666 node_paths=PackedStringArray("shot_logic", "config_example")]
+script = ExtResource("4_4ip76")
+shot_logic = NodePath("..")
+config_example = NodePath("..")
