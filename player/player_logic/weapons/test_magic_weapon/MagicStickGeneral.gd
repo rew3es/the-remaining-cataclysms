@@ -8,7 +8,7 @@ var cooldown
 @export var fast_shot_cooldown: float = 0.8
 @export var power_shot_cooldown: float = 1.0
 @export var shot_duracity: float = 0.2
-@export var shot_distance: int = 1000
+@export var shot_distance: int = 1500
 @export var direction_component: Node
 var current_direction
 var can_shot := true
@@ -17,6 +17,7 @@ signal attacked
 
 func _ready() -> void:
 	direction_component.current_mouse_position.connect(_direction)
+	hitbox.visible = false
 	
 func _direction(_direction_p: Vector2) -> void:
 	current_direction = _direction_p
@@ -52,4 +53,8 @@ func _setup_attack(is_attack_powerful: bool):
 	if is_attack_powerful:
 		hitbox.attack_data.damage = 50; cooldown = power_shot_cooldown
 	else: hitbox.attack_data.damage = 40; cooldown = fast_shot_cooldown
-	
+
+func _process(_delta: float) -> void:
+	if can_shot:
+		hitbox.visible = false
+	else: hitbox.visible = true
