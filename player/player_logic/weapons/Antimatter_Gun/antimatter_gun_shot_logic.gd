@@ -2,6 +2,8 @@ extends Node
 class_name AntimatterGunShotLogic
 
 const AMMO_SCENE = preload("res://player/player_logic/weapons/Antimatter_Gun/Amo/Ammo.tscn")
+
+@export var Muzzle_node: Node2D
 var _can_shoot := true
 var current_direction: Vector2 = Vector2.UP
 @onready var direction_component: ShotDirection = $Direction
@@ -54,4 +56,5 @@ func _spawn_ammo() -> void:
 	var bullet := AMMO_SCENE.instantiate() as Ammo
 	bullet.setup(current_direction, config_example.ammo_speed, config_example.ammo_frames / 60.0)
 	config_example.WeaponNode.add_child(bullet)
-	bullet.global_position = config_example.WeaponNode.global_position
+	bullet.global_position = Muzzle_node.global_position
+	print("bullet gp: --- ", bullet.global_position, ",       muzzle gp: --- ", Muzzle_node.global_position)
