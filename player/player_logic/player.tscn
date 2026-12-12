@@ -47,7 +47,8 @@
 [ext_resource type="PackedScene" uid="uid://c36qrlydhvyw5" path="res://player/player_logic/weapons/sword/sword.tscn" id="46_ghpp3"]
 [ext_resource type="Script" uid="uid://cb7w3fk4xvvg1" path="res://player/player_logic/weapons/weapon_change.gd" id="46_rwrl3"]
 [ext_resource type="PackedScene" uid="uid://cnoxh2d15fy0h" path="res://player/player_logic/weapons/Antimatter_Gun/antimatter_gun.tscn" id="47_rc36b"]
-[ext_resource type="PackedScene" uid="uid://djlh2unxt6w2r" path="res://player/player_logic/weapons/test_magic_weapon/MagicStick.tscn" id="48_rc36b"]
+[ext_resource type="PackedScene" uid="uid://djlh2unxt6w2r" path="res://player/player_logic/weapons/magic_weapon/MagicStick.tscn" id="48_rc36b"]
+[ext_resource type="PackedScene" uid="uid://dwm2iegeq72tp" path="res://player/player_logic/weapons/spear/spear.tscn" id="49_bqprn"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pby22"]
 radius = 4.9999995
@@ -267,3 +268,4 @@ script = ExtResource("46_rwrl3")
 First_weapon = ExtResource("47_rc36b")
 Second_weapon = ExtResource("46_ghpp3")
 Third_weapon = ExtResource("48_rc36b")
+Four_weapon = ExtResource("49_bqprn")

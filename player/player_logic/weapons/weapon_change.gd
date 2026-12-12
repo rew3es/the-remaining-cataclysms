@@ -40,6 +40,9 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("weapon_3"):
 		_switch_to("third")
 		print("3 button calls: switch weapon to " + weapon_name[2])
+	if event.is_action_pressed("weapon_4"):
+		_switch_to("four")
+		print("4 button calls: switch weapon to " + weapon_name[3])
 		
 
 func _switch_to(id: String) -> void:
@@ -62,3 +65,5 @@ func _activate(weapon: Node2D) -> void:
 func _deactivate(weapon: Node2D) -> void:
 	weapon.visible = false
 	weapon.process_mode = Node.PROCESS_MODE_DISABLED
+func return_current_weapon():
+	return current_weapon

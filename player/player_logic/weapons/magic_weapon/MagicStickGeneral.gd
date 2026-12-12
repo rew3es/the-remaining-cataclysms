@@ -9,10 +9,9 @@ var cooldown
 @export var power_shot_cooldown: float = 1.0
 @export var shot_duracity: float = 0.2
 @export var shot_distance: int = 1500
-@export var direction_component: Node
+@export var direction_component: ShotDirection
 var current_direction
 var can_shot := true
-@onready var WeaponNode: Node = self
 signal attacked
 
 func _ready() -> void:
@@ -57,4 +56,6 @@ func _setup_attack(is_attack_powerful: bool):
 func _process(_delta: float) -> void:
 	if can_shot:
 		hitbox.visible = false
-	else: hitbox.visible = true
+		_toggle_hitbox(false)
+		_toggle_hitbox(false)
+	else: hitbox.visible = true; 

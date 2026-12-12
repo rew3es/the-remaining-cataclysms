@@ -1,17 +1,19 @@
 extends Node
 class_name ShotDirection
+
 signal current_mouse_position(direction: Vector2)
+
 @export var shot_logic: Node
-@export var config_example: Node
+@export var aim: AimToMouse
+
 func _ready() -> void:
-	shot_logic.attacked.connect(_send_position)
+	if shot_logic != null and shot_logic.has_signal("attacked"):
+		shot_logic.attacked.connect(_send_position)
 
-func _mouse_possition_detect() -> Vector2:
-	var origin : Vector2 = config_example.WeaponNode.global_position
-	var to_mouse : Vector2 = config_example.WeaponNode.get_global_mouse_position() - origin
-	if to_mouse.length_squared() < 1.0:
-		return Vector2.UP          # мышь ровно на игроке — стреляем вверх
-	return to_mouse.normalized()
+func get_direction() -> Vector2:
+	if aim == null:
+		return Vector2.UP
+	return aim.get_direction()
 
-func _send_position():
-	current_mouse_position.emit(_mouse_possition_detect())
+func _send_position() -> void:
+	current_mouse_position.emit(get_direction())

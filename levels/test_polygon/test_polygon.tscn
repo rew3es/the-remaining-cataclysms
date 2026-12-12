@@ -125,4 +125,6 @@ player = NodePath("../sort_object/player")
 position = Vector2(-136, -623)
 
 [node name="CanvasLayer" parent="." unique_id=56532125 node_paths=PackedStringArray("player") instance=ExtResource("15_6weki")]
+offset = Vector2(0.005, -59.165)
+transform = Transform2D(1, 0, 0, 1, 0.005, -59.165)
 player = NodePath("../sort_object/player")

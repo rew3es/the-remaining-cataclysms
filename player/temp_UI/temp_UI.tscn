@@ -7,13 +7,13 @@
 script = ExtResource("1_oa7it")
 
 [node name="Label" type="Label" parent="." unique_id=317607754]
-offset_left = 16.0
-offset_top = 895.0
-offset_right = 688.0
-offset_bottom = 1015.0
+offset_top = 688.0
+offset_right = 672.0
+offset_bottom = 815.0
 scale = Vector2(1.4978878, 1.7314231)
 text = "ДЛЯ ТОГО ЧТОБЫ ВКЛЮЧИТЬ МЕЧ НАЖМИ 1
 ДЛЯ ТОГО ЧТОБЫ ВКЛЮЧИТЬ ПУШКУ НАЖМИ 2
 У ПУШКИ ВСЕГО 30  ПАТРОНОВ. ЧТОБЫ ПЕРЕЗАРЯДИТСЯ НАЖМИ R
-(сейчас у пушки есть только слабая атака на ctrl или левую кнопку мыши)"
+(сейчас у пушки есть только слабая атака на ctrl или левую кнопку мыши)
+ЧТОБЫ ВЫБРАТЬ ПОСОХ НАЖМИ 3"
 script = ExtResource("1_t25ul")

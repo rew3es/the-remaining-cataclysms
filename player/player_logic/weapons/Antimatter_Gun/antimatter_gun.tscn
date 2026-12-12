@@ -5,6 +5,8 @@
 [ext_resource type="Script" uid="uid://dpiwtbjyv3w1y" path="res://player/player_logic/weapons/Antimatter_Gun/shot_direction.gd" id="3_d6s87"]
 [ext_resource type="Script" uid="uid://qstn2mdmqds4" path="res://player/player_logic/weapons/Antimatter_Gun/config.gd" id="4_5u1as"]
 [ext_resource type="Script" uid="uid://135jyyem1ln0" path="res://player/player_logic/weapons/Antimatter_Gun/reload.gd" id="5_o6yss"]
+[ext_resource type="Texture2D" uid="uid://cwd6whigd6lk2" path="res://player/player_logic/sprites/antimattergun/amg.png" id="6_8qies"]
+[ext_resource type="Script" uid="uid://dnt6i7i7n5ce2" path="res://player/player_logic/sprites/pivot_rotate.gd" id="7_pvtro"]
 
 [node name="AntimatterGun" type="Node2D" unique_id=629406408]
 script = ExtResource("1_b4q4x")
@@ -12,10 +14,10 @@ script = ExtResource("1_b4q4x")
 [node name="ShotComponent" type="Node" parent="." unique_id=1254598643]
 script = ExtResource("2_guche")
 
-[node name="Direction" type="Node" parent="ShotComponent" unique_id=1896411214 node_paths=PackedStringArray("shot_logic", "config_example")]
+[node name="Direction" type="Node" parent="ShotComponent" unique_id=1896411214 node_paths=PackedStringArray("shot_logic", "aim")]
 script = ExtResource("3_d6s87")
 shot_logic = NodePath("..")
-config_example = NodePath("../../Config")
+aim = NodePath("../../Pivot")
 
 [node name="Config" type="Node" parent="." unique_id=1297489405 node_paths=PackedStringArray("WeaponNode", "AntimattericSHL")]
 script = ExtResource("4_5u1as")
@@ -24,3 +26,14 @@ AntimattericSHL = NodePath("../ShotComponent")
 
 [node name="ReloadComponent" type="Node" parent="." unique_id=343931305]
 script = ExtResource("5_o6yss")
+
+[node name="Pivot" type="Node2D" parent="." unique_id=864295310]
+position = Vector2(57, -34)
+script = ExtResource("7_pvtro")
+angle_offset_deg = -10.0
+
+[node name="Amg" type="Sprite2D" parent="Pivot" unique_id=290153122]
+position = Vector2(9.094947e-13, 1.000001)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("6_8qies")
+offset = Vector2(17.57, -20.43)

@@ -35,8 +35,8 @@ folder_colors={
 "res://player/player_logic/weapons/": "red",
 "res://player/player_logic/weapons/Antimatter_Gun/": "pink",
 "res://player/player_logic/weapons/legacy/": "purple",
-"res://player/player_logic/weapons/sword/": "red",
-"res://player/player_logic/weapons/test_magic_weapon/": "yellow"
+"res://player/player_logic/weapons/magic_weapon/": "yellow",
+"res://player/player_logic/weapons/sword/": "red"
 }
 
 [global_group]
